@@ -1,0 +1,403 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens. Names follow the PRD token table (section 5.2):
+ *   --color-bg            color-bg
+ *   --color-elevated      color-bg-elevated
+ *   --color-soft          color-bg-soft
+ *   --color-gold          color-gold-primary
+ *   --color-gold-bright   color-gold-bright
+ *   --color-gold-muted    color-gold-muted
+ *   --color-body          color-text-primary
+ *   --color-body-2        color-text-secondary
+ *   --color-line          color-border
+ *   --color-line-strong   color-border-strong
+ *   --color-on-gold       color-button-text
+ * Change a value here and it changes everywhere. Do not hard-code colors in components.
+ */
+@theme {
+  --color-bg: #060606;
+  --color-elevated: #0f0f0e;
+  --color-soft: #171614;
+  --color-heading: #ffffff;
+  --color-gold: #d4af37;
+  --color-gold-bright: #ecca63;
+  --color-gold-muted: #b8964a;
+  --color-btn: #d4af37;
+  --color-accent: #d4af37;
+  --color-body: #e9e6df;
+  --color-body-2: #b9b4a8;
+  --color-line: #2a2823;
+  --color-line-strong: #4a4332;
+  --color-on-gold: #0a0905;
+  --color-tint-a: #111110;
+  --color-tint-b: #15130e;
+  --color-error: #f0907d;
+  --color-success: #a8c58a;
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Light theme: warm cream and white, deep gold type, coloured blocks instead of gradients. */
+:root[data-theme="light"] {
+  --color-bg: #fffdf7;
+  --color-elevated: #ffffff;
+  --color-soft: #f8efd8;
+  --color-heading: #1a1409;
+  --color-gold: #8a5f06;
+  --color-gold-bright: #5e4004;
+  --color-gold-muted: #7a6a48;
+  --color-btn: #d4af37;
+  --color-accent: #8a5f06;
+  --color-body: #2d2718;
+  --color-body-2: #5c5441;
+  --color-line: #e8dfc6;
+  --color-line-strong: #cdbf98;
+  --color-on-gold: #1a1409;
+  --color-tint-a: #fbf4e2;
+  --color-tint-b: #eef3e8;
+  --color-error: #b3382a;
+  --color-success: #3f7a2a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bg);
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    font-weight: 400;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (min-width: 1024px) {
+    body {
+      font-size: 17px;
+      line-height: 1.65;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--font-display);
+  }
+
+  h1,
+  h2,
+  h3,
+  .t-hero,
+  .t-h1,
+  .t-h2,
+  .t-h3 {
+    text-wrap: balance;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  ::selection {
+    background-color: var(--color-btn);
+    color: var(--color-on-gold);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold-bright);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* Type scale. Sizes sit on the 4px grid where it matters. */
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: clamp(2.25rem, 1.5rem + 3.8vw, 4rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  .t-h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 2.2vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.625rem, 1.35rem + 1.3vw, 2.375rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--color-heading);
+    font-weight: 600;
+  }
+
+  .t-h3 {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    line-height: 1.35;
+    color: var(--color-heading);
+    font-weight: 500;
+  }
+
+  .t-lead {
+    font-size: 1.125rem;
+    line-height: 1.65;
+    color: var(--color-body-2);
+    max-width: 36rem;
+  }
+
+  .t-small {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    color: var(--color-body-2);
+  }
+
+  .t-meta {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--color-gold-muted);
+  }
+
+  /* The signature detail: ledger index numerals set beside a hairline rule. */
+  .ledger-index {
+    font-size: 0.8125rem;
+    line-height: 1;
+    color: var(--color-accent);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.04em;
+  }
+
+  .rule {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .card {
+    background-color: var(--color-elevated);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+
+  .link-quiet {
+    color: var(--color-body);
+    text-decoration: underline;
+    text-decoration-color: var(--color-line-strong);
+    text-underline-offset: 4px;
+    transition-property: color, text-decoration-color;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .link-quiet:hover {
+    color: var(--color-gold-bright);
+    text-decoration-color: var(--color-gold-bright);
+  }
+
+  /* One entrance on load: a short fade and rise for the main content. */
+  .enter {
+    animation: enter 420ms var(--ease-out) both;
+  }
+  .enter-2 {
+    animation-delay: 60ms;
+  }
+  .enter-3 {
+    animation-delay: 120ms;
+  }
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Prose for articles and legal pages */
+.prose-tm {
+  max-width: 42rem;
+  color: var(--color-body);
+}
+.prose-tm > * + * {
+  margin-top: 1.25rem;
+}
+.prose-tm h2 {
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-top: 3rem;
+}
+.prose-tm h3 {
+  font-size: 1.25rem;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  margin-top: 2rem;
+}
+.prose-tm ul,
+.prose-tm ol {
+  padding-left: 1.25rem;
+}
+.prose-tm ul {
+  list-style: disc;
+}
+.prose-tm ol {
+  list-style: decimal;
+}
+.prose-tm li + li {
+  margin-top: 0.5rem;
+}
+.prose-tm li::marker {
+  color: var(--color-gold-muted);
+}
+.prose-tm a {
+  text-decoration: underline;
+  text-decoration-color: var(--color-line-strong);
+  text-underline-offset: 4px;
+}
+.prose-tm a:hover {
+  color: var(--color-gold-bright);
+}
+.prose-tm blockquote {
+  border-left: 1px solid var(--color-line-strong);
+  padding-left: 1.25rem;
+  color: var(--color-body-2);
+}
+.prose-tm strong {
+  font-weight: 500;
+  color: var(--color-gold-bright);
+}
+.prose-tm hr {
+  border-color: var(--color-line);
+}
+
+@layer components {
+  .btn-primary,
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 20px;
+    border-radius: var(--radius-control);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    line-height: 1;
+    text-decoration: none;
+    cursor: pointer;
+    transition-property: color, background-color, border-color, transform;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .btn-primary {
+    background-color: var(--color-btn);
+    color: var(--color-on-gold);
+    border: 1px solid var(--color-btn);
+  }
+  .btn-primary:hover {
+    background-color: #e6c75a;
+    border-color: #e6c75a;
+  }
+  .btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .btn-secondary {
+    background-color: transparent;
+    color: var(--color-heading);
+    border: 1px solid var(--color-line-strong);
+  }
+  .btn-secondary:hover {
+    background-color: var(--color-soft);
+    border-color: var(--color-gold-muted);
+    color: var(--color-gold-bright);
+  }
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.98);
+  }
+  .btn-sm {
+    min-height: 36px;
+    padding: 0 16px;
+    font-size: 0.875rem;
+  }
+}
+
+
+/* Smooth scrolling (Lenis) */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+html:not(.lenis) { scroll-behavior: smooth; }
+
+/* Reading progress */
+.progress-bar {
+  position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 70; background: var(--color-gold);
+  transform-origin: 0 50%; transform: scaleX(0);
+  animation: grow-x linear both; animation-timeline: scroll(root);
+}
+@keyframes grow-x { to { transform: scaleX(1); } }
+
+/* Reveal on scroll. Only hidden when JavaScript is running. */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js [data-reveal].in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { opacity: 1; transform: none; } .progress-bar { display: none; } }
+
+/* Card lift */
+.card-lift { transition: transform 400ms var(--ease-out), border-color 200ms, box-shadow 400ms var(--ease-out); }
+.card-lift:hover { transform: translateY(-4px); border-color: var(--color-line-strong); box-shadow: 0 18px 40px -24px rgb(20 18 12 / 0.35); }
+
+/* Section colour blocks. Dark mode stays near-black; light mode uses flat cream and sage tints. */
+.band-tint-a { background-color: var(--color-tint-a); }
+.band-tint-b { background-color: var(--color-tint-b); }
+
+/* Keep the card hover lift working once a card has been revealed. */
+.js [data-reveal].in.card-lift { transition: transform 400ms var(--ease-out), border-color 200ms, box-shadow 400ms var(--ease-out), opacity 700ms var(--ease-out); transition-delay: 0ms; }
+.js [data-reveal].in.card-lift:hover { transform: translateY(-4px); border-color: var(--color-line-strong); box-shadow: 0 18px 40px -24px rgb(20 18 12 / 0.35); }
