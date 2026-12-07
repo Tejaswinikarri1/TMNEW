@@ -55,8 +55,37 @@ export default function CorporateHome() {
                 </Link>
               </div>
             </div>
-            <div className="enter enter-2 overflow-hidden rounded-[22px] border border-line-strong">
-              <Image src="/images/home-hero.webp" alt="TM Digital: digital strategy and business growth" width={1536} height={1024} priority sizes="(min-width:1024px) 48vw, 100vw" className="h-auto w-full" />
+            <div className="enter enter-2 relative overflow-hidden rounded-[22px] border border-line-strong bg-elevated p-6 sm:p-8">
+              <div className="relative z-10 flex min-h-[360px] flex-col justify-center gap-6 sm:min-h-[390px]">
+                <div>
+                  <p className="t-meta font-semibold">TM DIGITAL</p>
+                  <h2 className="t-h2 mt-3">Two markets. One approach.</h2>
+                </div>
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                  {[
+                    { index: "01", title: "Business Growth" },
+                    { index: "02", title: "Marketing" },
+                    { index: "03", title: "Technology" },
+                  ].map((item) => (
+                    <div key={item.index} className="flex min-h-[76px] flex-col justify-between rounded-xl border border-line-strong bg-bg p-3 sm:p-4">
+                      <span className="ledger-index">{item.index}</span>
+                      <span className="text-xs font-semibold text-gold-bright sm:text-sm">{item.title}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2 sm:gap-4">
+                  <div className="rounded-xl border border-line-strong bg-bg p-4 sm:p-5">
+                    <h3 className="t-h3 text-gold-bright">Zambia</h3>
+                    <p className="t-small mt-2">Marketing, media and business growth</p>
+                    <p className="t-meta mt-3">TM Digital Zambia</p>
+                  </div>
+                  <div className="rounded-xl border border-line-strong bg-bg p-4 sm:p-5">
+                    <h3 className="t-h3 text-gold-bright">India</h3>
+                    <p className="t-small mt-2">Restaurant marketplace management</p>
+                    <p className="t-meta mt-3">TM Digital India</p>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </Container>
